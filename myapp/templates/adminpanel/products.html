@@ -1,0 +1,79 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="admin-page-head">
+    <div>
+        <p class="eyebrow">CATALOG MODERATION</p>
+        <h2 class="page-title">Product Approvals</h2>
+        <p class="admin-muted">Approve vendor products before they become visible to customers.</p>
+    </div>
+
+    <a class="btn outline" href="{% url 'adminpanel:products' %}">Refresh</a>
+</div>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Vendor</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Reject Reason</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% if products %}
+            {% for product in products %}
+            <tr>
+                <td>
+                    <strong>{{ product.name }}</strong>
+                    <div class="admin-muted small">{{ product.vehicle_compatibility }}</div>
+                </td>
+
+                <td>{{ product.vendor_name }}</td>
+                <td>{{ product.category_name }}</td>
+                <td>{{ product.price }}</td>
+                <td>{{ product.stock }}</td>
+                <td>{{ product.created_at }}</td>
+
+                <td>
+                    <span class="status-badge status-{{ product.status|lower }}">{{ product.status }}</span>
+                </td>
+
+                <td>
+                    <form method="post" action="{% url 'adminpanel:reject_product' product.id %}">
+                        {% csrf_token %}
+                        <input class="input" type="text" name="reason" placeholder="Reason if rejected">
+                    </form>
+                </td>
+
+                <td>
+                    <div class="admin-actions">
+                        <button class="btn danger sm" type="submit">Reject</button>
+                        </form>
+
+                        <form method="post" action="{% url 'adminpanel:approve_product' product.id %}">
+                            {% csrf_token %}
+                            <button class="btn sm" type="submit">Approve</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="9" class="admin-empty-cell">No pending products.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

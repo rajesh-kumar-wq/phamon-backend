@@ -1,0 +1,49 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="admin-page-head">
+    <div>
+        <p class="eyebrow">ADMIN CONTROL CENTER</p>
+        <h2 class="page-title">Admin Dashboard</h2>
+        <p class="admin-muted">Manage vendors, products, orders, refunds, payouts, and Smart Trade activity.</p>
+    </div>
+
+    <a class="btn primary" href="{% url 'adminpanel:vendors' %}">Review Pending Work</a>
+</div>
+
+<div class="stats-grid">
+    {% for stat in stats %}
+    <div class="stat-card">
+        <h3>{{ stat.label }}</h3>
+        <span class="stat-value">{{ stat.value }}</span>
+        <p>{{ stat.sub }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="admin-grid-2">
+    <div class="panel admin-action-panel">
+        <h3>Approval Queue</h3>
+        <p>Review vendor KYC files and product listings before they go live on PHAMON.</p>
+
+        <div class="admin-action-row">
+            <a class="btn outline" href="{% url 'adminpanel:vendors' %}">Vendor Approvals</a>
+            <a class="btn outline" href="{% url 'adminpanel:products' %}">Product Approvals</a>
+        </div>
+    </div>
+
+    <div class="panel admin-action-panel">
+        <h3>Operations</h3>
+        <p>Track customer orders, refund requests, wallet balances, vendor payouts, and Smart Trade listings.</p>
+
+        <div class="admin-action-row">
+            <a class="btn outline" href="{% url 'adminpanel:orders' %}">Orders</a>
+            <a class="btn outline" href="{% url 'adminpanel:refunds' %}">Refunds</a>
+            <a class="btn outline" href="{% url 'adminpanel:payouts' %}">Payouts</a>
+            <a class="btn outline" href="{% url 'adminpanel:trade' %}">Smart Trade</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

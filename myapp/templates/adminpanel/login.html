@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PHAMON Admin Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+</head>
+<body>
+
+<div class="backend-login-page">
+    <div class="backend-login-card">
+
+        <div class="backend-login-logo">
+            <h1>PH<span>A</span>MON</h1>
+            <p>Admin Control Center</p>
+        </div>
+
+        <h2>Backend Login</h2>
+        <p class="backend-login-subtitle">
+            Login with your Django superuser or staff account.
+        </p>
+
+        {% if messages %}
+            <ul class="login-messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="post" action="{% url 'adminpanel:login' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="next" value="{{ next_url }}">
+
+            <div class="login-field">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter admin username" required>
+            </div>
+
+            <div class="login-field">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter admin password" required>
+            </div>
+
+            <button type="submit" class="backend-login-btn">
+                Login to Dashboard
+            </button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="admin-page-head">
+    <div>
+        <p class="eyebrow">ORDER OPERATIONS</p>
+        <h2 class="page-title">Orders Management</h2>
+        <p class="admin-muted">View all customer orders with full payment and delivery details.</p>
+    </div>
+    <a class="btn outline" href="{% url 'adminpanel:orders' %}">Refresh</a>
+</div>
+
+<form class="toolbar" method="get">
+    <select class="input" name="status" style="max-width: 220px;">
+        <option value="">All Order Statuses</option>
+        <option value="PLACED"    {% if selected_status == "PLACED"    %}selected{% endif %}>Placed</option>
+        <option value="PAID"      {% if selected_status == "PAID"      %}selected{% endif %}>Paid</option>
+        <option value="PACKED"    {% if selected_status == "PACKED"    %}selected{% endif %}>Packed</option>
+        <option value="SHIPPED"   {% if selected_status == "SHIPPED"   %}selected{% endif %}>Shipped</option>
+        <option value="DELIVERED" {% if selected_status == "DELIVERED" %}selected{% endif %}>Delivered</option>
+        <option value="CANCELLED" {% if selected_status == "CANCELLED" %}selected{% endif %}>Cancelled</option>
+    </select>
+
+    <select class="input" name="payment" style="max-width: 220px;">
+        <option value="">All Payment Statuses</option>
+        <option value="PENDING" {% if selected_payment == "PENDING" %}selected{% endif %}>Pending</option>
+        <option value="PAID"    {% if selected_payment == "PAID"    %}selected{% endif %}>Paid</option>
+        <option value="FAILED"  {% if selected_payment == "FAILED"  %}selected{% endif %}>Failed</option>
+    </select>
+
+    <button class="btn primary" type="submit">Filter</button>
+</form>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Payment Method</th>
+                <th>Date</th>
+                <th>Subtotal</th>
+                <th>Delivery</th>
+                <th>Payment</th>
+                <th>Order Status</th>
+                <th>Courier</th>
+                <th>Tracking</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if orders %}
+            {% for order in orders %}
+            <tr>
+                <td><strong>#{{ order.id }}</strong></td>
+
+                <td>
+                    {% if order.customer_name %}
+                        <strong>{{ order.customer_name }}</strong>
+                        <div class="admin-muted small">📞 {{ order.customer_phone }}</div>
+                        <div class="admin-muted small">📍 {{ order.customer_city }}</div>
+                    {% else %}
+                        {{ order.customer }}
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if order.payment_provider %}
+                        <strong>{{ order.payment_provider }}</strong>
+                        <div class="admin-muted small">💳 {{ order.payment_momo }}</div>
+                    {% else %}
+                        <span class="admin-muted">—</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ order.created_at|date:"d M Y, H:i" }}</td>
+
+                <td>UGX {{ order.total_amount }}</td>
+
+                <td>
+                    {% if order.delivery_fee and order.delivery_fee > 0 %}
+                        UGX {{ order.delivery_fee }}
+                    {% else %}
+                        <span class="admin-muted">Free</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <span class="status-badge status-{{ order.payment_status|lower }}">
+                        {{ order.payment_status }}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="status-badge status-{{ order.order_status|lower }}">
+                        {{ order.order_status }}
+                    </span>
+                </td>
+
+                <td>{{ order.courier|default:"—" }}</td>
+                <td>{{ order.tracking_number|default:"—" }}</td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="10" class="admin-empty-cell">No orders found.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

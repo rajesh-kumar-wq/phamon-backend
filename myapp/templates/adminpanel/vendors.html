@@ -1,0 +1,106 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="admin-page-head">
+    <div>
+        <p class="eyebrow">KYC REVIEW</p>
+        <h2 class="page-title">Vendor Approvals</h2>
+        <p class="admin-muted">Approve verified vendor businesses or reject with admin remarks.</p>
+    </div>
+
+    <a class="btn outline" href="{% url 'adminpanel:vendors' %}">Refresh</a>
+</div>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Business</th>
+                <th>Contact</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th>Documents</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% if vendors %}
+            {% for vendor in vendors %}
+            <tr>
+                <td>
+                    <strong>{{ vendor.business_name }}</strong>
+                    <div class="admin-muted small">
+                        {% if vendor.username %}
+                        {{ vendor.username }}
+                        {% elif vendor.user_email %}
+                        {{ vendor.user_email }}
+                        {% else %}
+                        User #{{ vendor.id }}
+                        {% endif %}
+                    </div>
+                </td>
+
+                <td>
+                    {{ vendor.phone }}
+                    <div class="admin-muted small">MoMo: {{ vendor.mobile_money_number }}</div>
+                </td>
+
+                <td>{{ vendor.created_at }}</td>
+
+                <td>
+                    <span class="status-badge status-{{ vendor.kyc_status|lower }}">{{ vendor.kyc_status }}</span>
+                </td>
+
+                <td>
+                    <form method="post" action="{% url 'adminpanel:reject_vendor' vendor.id %}">
+                        {% csrf_token %}
+                        <input class="input" type="text" name="remarks" placeholder="Reason if rejected">
+                </td>
+
+                <td>
+                    <div class="admin-doc-links">
+                        {% if vendor.national_id_document %}
+                        <a href="{{ vendor.national_id_document }}" target="_blank">National ID</a>
+                        {% endif %}
+
+                        {% if vendor.business_registration_document %}
+                        <a href="{{ vendor.business_registration_document }}" target="_blank">Business Reg.</a>
+                        {% endif %}
+
+                        {% if not vendor.national_id_document and not vendor.business_registration_document %}
+                        -
+                        {% endif %}
+                    </div>
+                </td>
+
+                <td>
+                    <div class="admin-actions">
+                        </form>
+
+                        <form method="post" action="{% url 'adminpanel:approve_vendor' vendor.id %}">
+                            {% csrf_token %}
+                            <button class="btn sm" type="submit">Approve</button>
+                        </form>
+
+                        <form method="post" action="{% url 'adminpanel:reject_vendor' vendor.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="remarks" value="">
+                            <button class="btn danger sm" type="submit">Reject</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="7" class="admin-empty-cell">No pending vendors.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

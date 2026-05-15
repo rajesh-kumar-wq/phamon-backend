@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PHAMON Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+</head>
+
+<body>
+
+    <div class="dash-layout">
+
+        <aside class="admin-sidebar">
+            <div class="logo">
+                <h2>PH<span>A</span>MON</h2>
+                <p>Admin Control Center</p>
+            </div>
+
+            <nav>
+                <a href="{% url 'adminpanel:dashboard' %}"
+                   class="{% if active == 'dashboard' %}active{% endif %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'adminpanel:vendors' %}"
+                   class="{% if active == 'vendors' %}active{% endif %}">
+                    Vendor Approvals
+                </a>
+
+                <a href="{% url 'adminpanel:products' %}"
+                   class="{% if active == 'products' %}active{% endif %}">
+                    Product Approvals
+                </a>
+
+                <a href="{% url 'adminpanel:orders' %}"
+                   class="{% if active == 'orders' %}active{% endif %}">
+                    Orders
+                </a>
+
+                <a href="{% url 'adminpanel:refunds' %}"
+                   class="{% if active == 'refunds' %}active{% endif %}">
+                    Refunds
+                </a>
+
+                <a href="{% url 'adminpanel:trade' %}"
+                   class="{% if active == 'trade' %}active{% endif %}">
+                    Smart Trade
+                </a>
+
+                <a href="{% url 'adminpanel:payouts' %}"
+                   class="{% if active == 'payouts' %}active{% endif %}">
+                    Wallet & Payouts
+                </a>
+
+                <a href="{% url 'adminpanel:logout' %}">
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="dash-content">
+
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="admin-page-head">
+    <div>
+        <p class="eyebrow">SMART TRADE</p>
+        <h2 class="page-title">Smart Trade Overview</h2>
+        <p class="admin-muted">Monitor trade listings, offers, and ADR-related activity.</p>
+    </div>
+
+    <a class="btn outline" href="{% url 'adminpanel:trade' %}">Refresh</a>
+</div>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Listing</th>
+                <th>Seller</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% if trades %}
+            {% for trade in trades %}
+            <tr>
+                <td>
+                    <strong>{{ trade.title }}</strong>
+                    <div class="admin-muted small">{{ trade.description }}</div>
+                </td>
+
+                <td>{{ trade.seller }}</td>
+                <td>{{ trade.price }}</td>
+
+                <td>
+                    <span class="status-badge status-{{ trade.status|lower }}">{{ trade.status }}</span>
+                </td>
+
+                <td>{{ trade.created_at }}</td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="5" class="admin-empty-cell">No Smart Trade listings found.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

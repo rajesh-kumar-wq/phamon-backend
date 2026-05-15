@@ -1,0 +1,59 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="admin-page-head">
+    <div>
+        <p class="eyebrow">FINANCE</p>
+        <h2 class="page-title">Wallet & Payouts</h2>
+        <p class="admin-muted">Review vendor wallet balances and create payout transactions.</p>
+    </div>
+
+    <a class="btn outline" href="{% url 'adminpanel:payouts' %}">Refresh</a>
+</div>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Vendor</th>
+                <th>Current Balance</th>
+                <th>Pending Earnings</th>
+                <th>Paid Earnings</th>
+                <th>Payout Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% if wallets %}
+            {% for wallet in wallets %}
+            <tr>
+                <td><strong>{{ wallet.vendor_name }}</strong></td>
+                <td>{{ wallet.current_balance }}</td>
+                <td>{{ wallet.pending_earnings }}</td>
+                <td>{{ wallet.paid_earnings }}</td>
+
+                <td>
+                    <form method="post" action="{% url 'adminpanel:create_payout' wallet.id %}">
+                        {% csrf_token %}
+                        <input class="input" type="number" name="amount" min="1" max="{{ wallet.current_balance }}"
+                            placeholder="{{ wallet.current_balance }}">
+                </td>
+
+                <td>
+                    <button class="btn primary sm" type="submit">Initiate Payout</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="6" class="admin-empty-cell">No wallets found.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
